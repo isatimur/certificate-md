@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "certificate-md",
+  "displayName": "certificate-md",
+  "version": "0.1.0",
+  "description": "Names → print-ready certificates. One HTML file, one page per person, A4 or US Letter. Five themes, CSV input, check IDs and a verify page. Install: /plugin marketplace add isatimur/certificate-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/certificate-md/",
+  "repository": "https://github.com/isatimur/certificate-md",
+  "license": "MIT",
+  "keywords": [
+    "certificate",
+    "certificates",
+    "diploma",
+    "award",
+    "print",
+    "claude-code",
+    "claude-skill",
+    "ai-agent"
+  ]
+}

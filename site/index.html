@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>certificate-md · print-ready certificates from a list of names</title>
+<meta name="description" content="An open-source agent skill. Give your coding agent a list of names and get one print-ready certificate per person, in one HTML file.">
+<meta property="og:title" content="certificate-md">
+<meta property="og:description" content="Turn a list of names into a print-ready certificate for every person.">
+<meta property="og:image" content="shots/engraved.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#f4eddd;--paper-2:#ece3cd;--card:#fbf7ee;--ink:#1d3540;--soft:#4b5b60;--red:#8a3328;--rule:#c8b994;
+  --display:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse at 20% 0%,#faf5e8 0,transparent 55%),radial-gradient(ellipse at 100% 60%,#efe5cf 0,transparent 50%)}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--red)}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+.sc{font-family:var(--display);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+code,pre{font-family:var(--mono);font-size:14px}
+
+/* masthead */
+.mast{border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.04em}
+.mark svg{width:30px;height:30px}
+.mast nav{display:flex;gap:24px}
+.mast nav a{text-decoration:none}
+.mast nav a:hover{color:var(--red)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero::before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-200px;background:url(assets/rosette.svg) center/contain no-repeat;opacity:.09;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;position:relative}
+.eyebrow{color:var(--red)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,5.4vw,66px);line-height:1.04;letter-spacing:-.01em;margin:14px 0 22px}
+h1 em{font-style:italic;font-weight:500;color:var(--red)}
+.lede{font-size:19px;color:var(--soft);max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-block;padding:13px 22px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--card);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
+.btn.solid:hover{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--red)}
+.btn.line:hover{color:var(--red);border-color:var(--red)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:15px;color:var(--soft);list-style:none}
+.facts li::before{content:"✦";color:var(--red);font-size:11px;margin-right:8px;vertical-align:2px}
+.stack{position:relative;aspect-ratio:1.2/1}
+.stack img{position:absolute;width:76%;border-radius:2px;box-shadow:0 1px 1px rgba(30,40,40,.15),0 18px 40px -12px rgba(40,30,10,.38)}
+.stack .s1{left:0;top:4%;transform:rotate(-6deg)}
+.stack .s2{right:0;top:0;transform:rotate(5deg)}
+.stack .s3{left:12%;bottom:0;transform:rotate(-1deg);width:80%}
+
+/* band */
+.band{height:28px;background:url(assets/band.svg) 0 3px/600px 22px repeat-x;opacity:.6;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+/* sections */
+section.s{padding:84px 0}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.num{font-family:var(--display);font-style:italic;font-size:22px;color:var(--red)}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,44px);line-height:1.1}
+.head p{margin-left:auto;color:var(--soft);max-width:26em;font-size:16px;text-align:right}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;list-style:none;counter-reset:st}
+.steps li{background:var(--card);border:1px solid var(--rule);padding:26px 24px 24px;position:relative;box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--rule)}
+.steps li::before{counter-increment:st;content:counter(st,upper-roman);position:absolute;top:-19px;left:20px;background:var(--paper);padding:0 10px;font-family:var(--display);font-weight:700;font-size:26px;color:var(--red)}
+.steps h3{font-family:var(--display);font-weight:600;font-size:27px;margin:4px 0 6px}
+.steps p{color:var(--soft);font-size:16.5px}
+.steps pre{margin-top:16px;background:#f3ecdb;border-left:2px solid var(--red);padding:12px 14px;overflow-x:auto;line-height:1.55;font-size:13px;white-space:pre}
+.rtl{direction:rtl;unicode-bidi:isolate;font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+
+/* install */
+.install{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--rule);padding:24px;min-width:0}
+.steps li,.hero .wrap>div,.verify>div,figure{min-width:0}
+.card h3{font-family:var(--display);font-weight:600;font-size:25px}
+.card p{color:var(--soft);font-size:16px;margin:4px 0 14px}
+.card pre{background:#1d3540;color:#f4ecd8;padding:14px 16px;overflow-x:auto;line-height:1.65;font-size:13.5px}
+.card pre .c{color:#9fb5b9}
+.card.wide{grid-column:1/-1}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:34px 28px}
+.gallery figure{grid-column:span 2}
+.gallery figure.big{grid-column:span 3}
+.gallery img{box-shadow:0 1px 1px rgba(30,40,40,.14),0 14px 30px -14px rgba(40,30,10,.4);background:#fff}
+figcaption{margin-top:14px;font-size:15.5px;color:var(--soft)}
+figcaption b{display:block;font-family:var(--display);font-size:22px;font-weight:600;color:var(--ink)}
+figcaption code{font-size:12.5px;color:var(--red)}
+
+/* names */
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.names img{box-shadow:0 12px 26px -14px rgba(40,30,10,.45)}
+
+/* verify */
+.verify{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.verify p{color:var(--soft);margin-bottom:14px}
+.ticket{background:var(--card);border:1px dashed var(--ink);padding:22px 24px;font-family:var(--mono);font-size:14px;line-height:1.9}
+.ticket b{color:var(--red);font-weight:500;letter-spacing:.08em}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-size:16px}
+.ledger th{font-family:var(--display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;text-align:left;border-bottom:2px solid var(--ink);padding:10px 12px 8px}
+.ledger td{border-bottom:1px solid var(--rule);padding:14px 12px;vertical-align:top}
+.ledger td:first-child{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.2}
+.ledger td small{display:block;font-family:var(--body);font-size:14px;font-weight:400;color:var(--soft)}
+.ledger a{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;white-space:nowrap}
+.note{margin-top:16px;font-size:14.5px;color:var(--soft);font-style:italic}
+
+footer{border-top:3px double var(--ink);margin-top:30px;padding:34px 0 56px;font-size:15.5px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:baseline}
+footer .mark{font-size:19px;color:var(--ink)}
+
+@media (max-width:900px){
+  .hero{padding:44px 0 40px}
+  .hero .wrap,.verify,.install{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px}
+  .steps,.names{grid-template-columns:1fr}
+  .steps{gap:40px}
+  .gallery{grid-template-columns:1fr}
+  .gallery figure,.gallery figure.big{grid-column:auto}
+  .head{flex-wrap:wrap}
+  .head p{margin-left:0;text-align:left}
+  .mast nav{display:none}
+  section.s{padding:58px 0}
+  .ledger th:nth-child(3),.ledger td:nth-child(3),.ledger th:nth-child(4),.ledger td:nth-child(4){display:none}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .stack{aspect-ratio:auto}
+  .stack img{position:static;width:100%;transform:none}
+  .stack .s1,.stack .s2{display:none}
+  .stack .s3{width:100%}
+  .card pre{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="certificate-md home">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="#1d3540" stroke-width="1.2"/><circle cx="15" cy="15" r="10" fill="none" stroke="#8a3328" stroke-width=".8" stroke-dasharray="1.6 1.4"/><path d="M15 8.5l1.9 4.1 4.4.4-3.3 2.9 1 4.3-4-2.3-4 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#1d3540"/></svg>
+      certificate-md
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="#themes">Themes</a>
+      <a href="#examples">Examples</a>
+      <a href="https://github.com/isatimur/certificate-md">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="sc eyebrow">An open-source agent skill</div>
+      <h1>Turn a list of names into a <em>certificate</em> for every person.</h1>
+      <p class="lede">Tell your coding agent about the course, workshop or award, and give it the names. It makes one HTML file with a print-ready page for each person. You print it, or save it as a PDF.</p>
+      <div class="actions">
+        <a class="btn solid" href="#install">Install the skill</a>
+        <a class="btn line" href="examples/saltmarsh-sql.html">Open an example</a>
+      </div>
+      <ul class="facts">
+        <li>A4 and US Letter</li>
+        <li>Five themes</li>
+        <li>Any script, left or right</li>
+        <li>MIT licence</li>
+      </ul>
+    </div>
+    <div class="stack" aria-label="Three real certificates made with certificate-md">
+      <img class="s1" src="shots/kids.jpg" width="1798" height="1272" alt="Kids' award certificate with a scalloped border and a rosette badge">
+      <img class="s2" src="shots/terminal.jpg" width="1690" height="1306" alt="Dark hackathon certificate in a terminal style">
+      <img class="s3" src="shots/engraved.jpg" width="1798" height="1272" alt="Engraved certificate with a guilloche border, issued to Zoë Ñúñez">
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <div class="head"><span class="num">i.</span><h2>How it works</h2><p>Three steps. You need a coding agent and a printer. Nothing else.</p></div>
+    <ol class="steps">
+      <li>
+        <h3>Names</h3>
+        <p>Paste the names, or point to a CSV file. Extra columns become fields you can use in the text.</p>
+<pre>name,track
+Zoë Ñúñez,Analytics
+李明,Analytics
+<span class="rtl">ليلى حداد</span>,Data Engineering</pre>
+      </li>
+      <li>
+        <h3>Agent</h3>
+        <p>The agent asks for the event details, shows you three themes, and writes a small JSON file. It checks the file before it renders.</p>
+<pre>&gt; Make certificates for my SQL
+  course. The names are in
+  names.csv.</pre>
+      </li>
+      <li>
+        <h3>Print</h3>
+        <p>Open the HTML file and print it. Each certificate fills exactly one page. Save as PDF to send them by email.</p>
+<pre>wrote certificates.html:
+  8 certificates, theme engraved,
+  paper a4</pre>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="s" id="install" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="num">ii.</span><h2>Install</h2><p>Pick the line for your agent. The skill carries its own command-line tool.</p></div>
+    <div class="install">
+      <div class="card">
+        <h3>Claude Code</h3>
+        <p>Add the plugin from this repository.</p>
+<pre>/plugin marketplace add isatimur/certificate-md
+/plugin install certificate-md@certificate-md</pre>
+      </div>
+      <div class="card">
+        <h3>Cursor, Codex and other agents</h3>
+        <p>Install the skill with skills.sh.</p>
+<pre>npx skills add isatimur/certificate-md</pre>
+      </div>
+      <div class="card wide">
+        <h3>Command line</h3>
+        <p>Node 20 or newer. No packages to install.</p>
+<pre><span class="c"># render one of the examples</span>
+git clone https://github.com/isatimur/certificate-md
+cd certificate-md
+node bin/certificate-md.mjs render examples/little-comets.json \
+  --csv examples/little-comets.csv --theme kids --paper a4 --out comets.html</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="s" id="themes">
+  <div class="wrap">
+    <div class="head"><span class="num">iii.</span><h2>Five themes</h2><p>Every border, seal and badge is drawn in SVG or CSS. No stock images.</p></div>
+    <div class="gallery">
+      <figure class="big"><img src="shots/engraved.jpg" width="1798" height="1272" loading="lazy" alt="Engraved classic theme"><figcaption><b>Engraved classic</b> A banknote-style guilloche border and a rosette seal. For courses and professional training. <code>--theme engraved</code></figcaption></figure>
+      <figure class="big"><img src="shots/diploma.jpg" width="1798" height="1272" loading="lazy" alt="Academic diploma theme"><figcaption><b>Academic diploma</b> A blackletter heading, triple rules and a gold seal with ribbons. For schools and long courses. <code>--theme diploma</code></figcaption></figure>
+      <figure><img src="shots/minimal.jpg" width="1798" height="1272" loading="lazy" alt="Modern minimal theme"><figcaption><b>Modern minimal</b> One large serif name, hairlines and a single accent. For workshops and studios. <code>--theme minimal</code></figcaption></figure>
+      <figure><img src="shots/terminal.jpg" width="1690" height="1306" loading="lazy" alt="Hackathon terminal theme"><figcaption><b>Hackathon terminal</b> A dark screen with a ruler frame and neon type. For hackathons and meetups. <code>--theme terminal</code></figcaption></figure>
+      <figure><img src="shots/kids.jpg" width="1798" height="1272" loading="lazy" alt="Kids' award theme"><figcaption><b>Kids' award</b> Rounded letters, confetti and a rosette badge. For clubs, camps and classrooms. <code>--theme kids</code></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="names" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="num">iv.</span><h2>Every name fits</h2><p>Long names shrink to stay on one line. Arabic and Hebrew names read right to left.</p></div>
+    <div class="names">
+      <figure><img src="shots/long-name.jpg" width="1798" height="1272" loading="lazy" alt="Certificate with a 60-character name on one line"><figcaption>A 60-character name, on one line.</figcaption></figure>
+      <figure><img src="shots/arabic.jpg" width="1798" height="1272" loading="lazy" alt="Certificate with an Arabic name"><figcaption>An Arabic name, set right to left.</figcaption></figure>
+      <figure><img src="shots/chinese.jpg" width="1798" height="1272" loading="lazy" alt="Certificate with a Chinese name"><figcaption>A Chinese name in a matching serif.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="s" id="verify">
+  <div class="wrap verify">
+    <div>
+      <div class="head" style="margin-bottom:22px"><span class="num">v.</span><h2>A check ID on each page</h2></div>
+      <p>Each certificate shows a short ID. It comes from the issuer, event, name and date, so the same input always gives the same ID.</p>
+      <p>The tool can also write a <code>verify.html</code> page that lists every ID with its name and event. Host it anywhere, and anyone can check a certificate. The page holds no email addresses.</p>
+      <p><a href="examples/saltmarsh-sql-verify.html">See a sample verify page</a></p>
+    </div>
+    <div class="ticket" aria-label="Example of the ids command">
+      $ certificate-md ids course.json --csv names.csv<br>
+      <b>4485FAC5B5</b>&nbsp; 李明<br>
+      <b>329885F0C9</b>&nbsp; Zoë Ñúñez<br>
+      <b>811510D7D7</b>&nbsp; <span class="rtl">ليلى حداد</span><br>
+      …
+    </div>
+  </div>
+</section>
+
+<section class="s" id="examples" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="num">vi.</span><h2>Examples</h2><p>Open each one in your browser, then print it to see the pages.</p></div>
+    <table class="ledger">
+      <thead><tr><th>Event</th><th>Theme</th><th>Paper</th><th>Names</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Practical SQL for Analysts<small>Saltmarsh Data School · course</small></td><td>Engraved classic</td><td>A4</td><td>8</td><td><a href="examples/saltmarsh-sql.html">Open</a></td></tr>
+        <tr><td>Lantern Hill Hackathon 2026<small>Lantern Hill Hackathon · hackathon</small></td><td>Hackathon terminal</td><td>US Letter</td><td>7</td><td><a href="examples/lantern-hill-hackathon.html">Open</a></td></tr>
+        <tr><td>Star Explorer Award<small>Little Comets Science Club · kids' club</small></td><td>Kids' award</td><td>A4</td><td>8</td><td><a href="examples/little-comets.html">Open</a></td></tr>
+        <tr><td>Advanced Course in Book Design<small>Ashgrove Institute of Letters · diploma</small></td><td>Academic diploma</td><td>A4</td><td>6</td><td><a href="examples/ashgrove-diploma.html">Open</a></td></tr>
+        <tr><td>Design Systems Intensive<small>Kestrel &amp; Finch Studio · workshop</small></td><td>Modern minimal</td><td>A4</td><td>7</td><td><a href="examples/kestrel-finch-workshop.html">Open</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">All organisations and people in the examples are invented.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="https://github.com/isatimur/certificate-md">certificate-md on GitHub</a>
+    <span>Sister project: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, slide decks from notes.</span>
+    <span>MIT licence</span>
+  </div>
+</footer>
+
+</body>
+</html>

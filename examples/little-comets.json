@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema/certificate.schema.json",
+  "title": "Star Explorer Award",
+  "issuer": "Little Comets Science Club",
+  "event": "Autumn Rocket Term",
+  "date": "2026-11-28",
+  "hours": 10,
+  "intro": "This award goes to",
+  "description": "for {{achievement}}",
+  "signatures": [
+    { "name": "Hattie Brennan", "role": "Club Leader" }
+  ],
+  "seal": { "text": "Little Comets" },
+  "theme": "kids",
+  "paper": "a4"
+}

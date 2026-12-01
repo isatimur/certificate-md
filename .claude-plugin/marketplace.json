@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "certificate-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a list of names into a print-ready certificate for every person. Install via /plugin marketplace add isatimur/certificate-md or npx skills add isatimur/certificate-md.",
+  "plugins": [
+    {
+      "name": "certificate-md",
+      "source": "./",
+      "description": "certificate-md skill: event details + names (paste or CSV) → three theme previews → certificate JSON → validate → one HTML file with a print-ready page per person.",
+      "homepage": "https://isatimur.github.io/certificate-md/",
+      "license": "MIT",
+      "keywords": ["certificate", "diploma", "award", "print", "csv", "agent-skill"]
+    }
+  ]
+}

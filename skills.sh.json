@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Certificates",
+      "description": "Turn a list of names into print-ready certificates inside any coding agent.",
+      "skills": ["certificate-md"]
+    }
+  ]
+}

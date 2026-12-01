@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/certificate.schema.json",
+  "title": "Certificate of Completion",
+  "issuer": "Saltmarsh Data School",
+  "event": "Practical SQL for Analysts",
+  "date": "2026-10-23",
+  "hours": 24,
+  "intro": "This certifies that",
+  "description": "has completed the {{track}} track of the evening course",
+  "signatures": [
+    { "name": "Ines Calloway", "role": "Head of Teaching" },
+    { "name": "Tobias Wren", "role": "Course Lead" }
+  ],
+  "seal": { "text": "Saltmarsh Data School", "center": "SDS" },
+  "verify_url": "https://example.org/saltmarsh/verify",
+  "theme": "engraved",
+  "paper": "a4"
+}

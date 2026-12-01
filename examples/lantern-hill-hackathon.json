@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/certificate.schema.json",
+  "title": "Certificate of Participation",
+  "issuer": "Lantern Hill Hackathon",
+  "event": "Lantern Hill Hackathon 2026: Build for the Library",
+  "date": "2026-09-13",
+  "date_label": "11–13 September 2026",
+  "hours": 48,
+  "intro": "awarded to",
+  "description": "for shipping {{project}} with team {{team}}",
+  "signatures": [
+    { "name": "Priya Lindqvist", "role": "Organiser" },
+    { "name": "Mateo Okafor", "role": "Head Judge" }
+  ],
+  "theme": "terminal",
+  "paper": "letter"
+}

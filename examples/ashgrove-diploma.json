@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/certificate.schema.json",
+  "title": "Diploma",
+  "issuer": "Ashgrove Institute of Letters",
+  "event": "Advanced Course in Book Design",
+  "date": "2026-07-04",
+  "credits": 12,
+  "intro": "This is to certify that",
+  "description": "has completed the prescribed course of study and the final {{project}} in",
+  "signatures": [
+    { "name": "Dr. Helena Marchetti", "role": "Director of Studies" },
+    { "name": "Arthur Quill", "role": "Registrar" }
+  ],
+  "seal": { "text": "Ashgrove Institute of Letters", "center": "AIL" },
+  "theme": "diploma",
+  "paper": "a4"
+}

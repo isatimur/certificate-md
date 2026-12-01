@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check a certificate · Saltmarsh Data School</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f0e3;color:#22313a;font:16px/1.5 "Iowan Old Style",Palatino,Georgia,serif;padding:48px 20px}
+main{max-width:820px;margin:0 auto;background:#fffdf7;border:1px solid #d9cfb5;box-shadow:0 0 0 6px #f5f0e3,0 0 0 7px #d9cfb5;padding:40px clamp(18px,5vw,48px)}
+.k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7e2f26}
+h1{font-size:clamp(26px,4vw,34px);font-weight:600;line-height:1.15;margin:6px 0 8px}
+p{color:#4c5a61}
+label{display:block;margin-top:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+input{width:100%;margin-top:6px;padding:12px 14px;font:500 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid #b9ab88;background:#fff;color:#22313a;border-radius:2px}
+input:focus{outline:2px solid #22404a;outline-offset:1px}
+#result{margin-top:14px;min-height:28px;font-size:17px}
+#result.ok{color:#1d5b36}#result.no{color:#7e2f26}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6450;border-bottom:1px solid #22313a;padding:6px 8px}
+td{border-bottom:1px solid #e6dcc4;padding:8px;vertical-align:top}
+td:last-child{white-space:nowrap}
+td.id{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;white-space:nowrap}
+tr.hit td{background:#fff3c4}
+@media (max-width:600px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="k">Saltmarsh Data School</div>
+<h1>Check a certificate</h1>
+<p>Each certificate shows a check ID. Type it here to see who received it. The list holds 8 certificates.</p>
+<label for="q">Check ID</label>
+<input id="q" autocomplete="off" spellcheck="false" maxlength="10" placeholder="e.g. 2A23A9CFF2">
+<div id="result" role="status" aria-live="polite"></div>
+<table><thead><tr><th>Check ID</th><th>Name</th><th>Event</th><th>Date</th></tr></thead><tbody>
+<tr id="c-2A23A9CFF2" data-id="2A23A9CFF2"><td class="id">2A23A9CFF2</td><td dir="auto">Bartholomew Maximilian Fitzgerald-Montgomery dela Cruz-Vance</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-2B12ADD283" data-id="2B12ADD283"><td class="id">2B12ADD283</td><td dir="auto">Oluwaseun Adébáyọ̀</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-329885F0C9" data-id="329885F0C9"><td class="id">329885F0C9</td><td dir="auto">Zoë Ñúñez</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-4485FAC5B5" data-id="4485FAC5B5"><td class="id">4485FAC5B5</td><td dir="auto">李明</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-45FE1BAECC" data-id="45FE1BAECC"><td class="id">45FE1BAECC</td><td dir="auto">Анастасия Волкова</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-50B9516EB2" data-id="50B9516EB2"><td class="id">50B9516EB2</td><td dir="auto">Kai O&#39;Donnell</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-811510D7D7" data-id="811510D7D7"><td class="id">811510D7D7</td><td dir="rtl">ليلى حداد</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+<tr id="c-84F1A75DCB" data-id="84F1A75DCB"><td class="id">84F1A75DCB</td><td dir="auto">Ana María de la Peña, Jr.</td><td>Practical SQL for Analysts</td><td>23 October 2026</td></tr>
+</tbody></table>
+</main>
+<script>
+(function(){var q=document.getElementById('q'),out=document.getElementById('result');
+function check(v){v=(v||'').trim().toUpperCase().replace(/[^0-9A-F]/g,'');q.value=v;var rows=document.querySelectorAll('tbody tr');for(var i=0;i<rows.length;i++)rows[i].className='';
+if(v.length<10){out.textContent='';out.className='';return;}
+var row=document.getElementById('c-'+v);if(row){row.className='hit';var c=row.children;out.className='ok';out.textContent='Valid. Issued to '+c[1].textContent+' for '+c[2].textContent+', '+c[3].textContent+'.';row.scrollIntoView({block:'nearest'});}
+else{out.className='no';out.textContent='No certificate has this ID. Check each character again.';}}
+q.addEventListener('input',function(){check(q.value)});
+if(location.hash.length>1)check(decodeURIComponent(location.hash.slice(1)));})();
+</script>
+</body>
+</html>

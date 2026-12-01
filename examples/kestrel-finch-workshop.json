@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/certificate.schema.json",
+  "title": "Certificate of Attendance",
+  "issuer": "Kestrel & Finch Studio",
+  "event": "Design Systems Intensive, Lisbon",
+  "date": "2026-05-16",
+  "date_label": "15–16 May 2026",
+  "hours": 16,
+  "intro": "Presented to",
+  "description": "for two days of workshops and critique on the {{role}} track",
+  "signatures": [
+    { "name": "Marta Kestrel", "role": "Workshop Lead" },
+    { "name": "Jonah Finch", "role": "Facilitator" }
+  ],
+  "theme": "minimal",
+  "paper": "a4"
+}
