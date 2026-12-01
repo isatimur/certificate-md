@@ -4,21 +4,23 @@
   "description": "Agent skill and zero-dependency CLI that turns a short description and a list of names into print-ready certificates.",
   "type": "module",
   "bin": {
-    "certificate-md": "bin/certificate-md.mjs"
+    "certificate-md": "cli/certificate-md.mjs"
   },
   "files": [
-    "bin",
+    "cli",
     "schema",
     "skills",
     "examples",
-    ".claude-plugin",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "proof": "node scripts/proof.mjs",
-    "site": "node scripts/build-site.mjs"
+    "site": "node scripts/build-site.mjs",
+    "site:shoot": "node scripts/shoot-site.mjs",
+    "og": "node scripts/og/render.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -26,13 +28,17 @@
   "keywords": [
     "certificate",
     "certificates",
+    "certificate-generator",
     "diploma",
     "award",
+    "csv",
     "print",
     "pdf",
+    "html",
     "agent-skill",
     "claude-code",
-    "claude-skill"
+    "claude-skill",
+    "skills"
   ],
   "author": "Timur Isachenko (https://github.com/isatimur)",
   "homepage": "https://isatimur.github.io/certificate-md/",
@@ -40,6 +46,8 @@
     "type": "git",
     "url": "git+https://github.com/isatimur/certificate-md.git"
   },
-  "bugs": "https://github.com/isatimur/certificate-md/issues",
+  "bugs": {
+    "url": "https://github.com/isatimur/certificate-md/issues"
+  },
   "license": "MIT"
 }

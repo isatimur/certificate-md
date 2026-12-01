@@ -36,12 +36,12 @@ const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu,
 export default {
   id: 'terminal',
   label: 'Hackathon terminal',
-  fonts: ['JetBrains+Mono:wght@400;500;700;800', 'Reenie+Beanie', 'Noto+Sans+Arabic:wght@500;700', 'Noto+Sans+SC:wght@500;700'],
+  fonts: ['JetBrains+Mono:wght@400;500;700;800', 'Reenie+Beanie', 'Noto+Sans+Arabic:wght@500;700', 'Noto+Sans+Hebrew:wght@500;700', 'Noto+Sans+SC:wght@500;700'],
   defs(doc, paper) {
     return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${frame(paper.w, paper.h)}</svg>`;
   },
   css: () => `
-.theme-terminal .page{color:${FG};font-family:"JetBrains Mono","Noto Sans Arabic","Noto Sans SC",ui-monospace,Menlo,monospace;background:
+.theme-terminal .page{color:${FG};font-family:"JetBrains Mono","Noto Sans Arabic","Noto Sans Hebrew","cm-arabic","cm-hebrew","Noto Sans SC",ui-monospace,Menlo,monospace;background:
 radial-gradient(ellipse at 88% 8%,rgba(255,79,216,.16),transparent 45%),
 radial-gradient(ellipse at 6% 96%,rgba(77,255,154,.12),transparent 50%),
 radial-gradient(circle,rgba(120,255,170,.13) .22mm,transparent .3mm) 0 0/5mm 5mm,

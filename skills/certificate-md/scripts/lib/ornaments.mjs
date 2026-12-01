@@ -1,6 +1,6 @@
 // SVG ornament generators. All units are millimetres in a page-sized viewBox.
 
-import { esc } from './text.mjs';
+import { esc, estimateEm, JOINED } from './text.mjs';
 
 const f = (n) => (Math.round(n * 100) / 100).toString();
 
@@ -111,6 +111,15 @@ export function prng(seed = 7) {
 export function ringText(id, cx, cy, r, text, { size = 3, cls = '' } = {}) {
   const circ = 2 * Math.PI * r;
   const path = `M${f(cx - r)} ${f(cy)}a${f(r)} ${f(r)} 0 1 1 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 1 ${f(-2 * r)} 0`;
+  // Joined scripts (Arabic and others) break apart when the browser adds
+  // spacing between letters. Repeat the text until it about fills the ring,
+  // then scale the glyphs (not the gaps) to close it, so letters stay joined.
+  if (JOINED.test(text)) {
+    const unit = /·\s*$/.test(text) ? text : `${text} · `;
+    // estimateEm runs about 20% wide for Arabic letters.
+    const reps = Math.max(1, Math.round((circ * 0.97) / (estimateEm(unit) * 0.8 * size)));
+    return `<path id="${id}" d="${path}" fill="none"/><text class="${cls}" font-size="${size}" style="letter-spacing:0"><textPath href="#${id}" textLength="${f(circ * 0.97)}" lengthAdjust="spacingAndGlyphs">${esc(unit.repeat(reps))}</textPath></text>`;
+  }
   return `<path id="${id}" d="${path}" fill="none"/><text class="${cls}" font-size="${size}"><textPath href="#${id}" textLength="${f(circ * 0.97)}" lengthAdjust="spacing">${esc(text)}</textPath></text>`;
 }
 

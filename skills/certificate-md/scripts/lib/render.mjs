@@ -24,8 +24,16 @@ fit();zoom();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f
 window.addEventListener('beforeprint',fit);window.addEventListener('resize',zoom);
 })();`;
 
+// Local fallbacks for Arabic and Hebrew. Without them a monospace stack falls
+// through to a mono system font, which sets Arabic as fixed-width letters.
+// unicode-range keeps these faces to their own script, so Latin text still
+// uses the theme's font.
+const LOCAL_SCRIPT_FACES = `@font-face{font-family:"cm-arabic";src:local("Noto Sans Arabic"),local("NotoSansArabic-Regular"),local("Geeza Pro Regular"),local("GeezaPro"),local("Segoe UI"),local("SegoeUI"),local("Arial"),local("DejaVu Sans");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"cm-hebrew";src:local("Noto Sans Hebrew"),local("NotoSansHebrew-Regular"),local("Arial Hebrew"),local("ArialHebrew"),local("Segoe UI"),local("SegoeUI"),local("Arial"),local("DejaVu Sans");unicode-range:U+0590-05FF,U+FB1D-FB4F}`;
+
 function baseCss(paper) {
-  return `@page{size:${paper.css};margin:0}
+  return `${LOCAL_SCRIPT_FACES}
+@page{size:${paper.css};margin:0}
 :root{--pw:${paper.w}mm;--ph:${paper.h}mm;--screen-zoom:1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
@@ -38,6 +46,8 @@ body{background:#d8d5ce;font-synthesis:none;text-rendering:optimizeLegibility}
 .fit{white-space:nowrap;overflow:hidden;max-width:100%}
 .sig-img{max-height:15mm;max-width:58mm;object-fit:contain;display:block;margin:0 auto}
 bdi{unicode-bidi:isolate}
+.page{text-align:left}
+.page [dir=rtl],.page .shaped{letter-spacing:0}
 @media print{body{background:none}.sheets{display:block;padding:0;gap:0;zoom:1}.page{box-shadow:none;margin:0}}`;
 }
 

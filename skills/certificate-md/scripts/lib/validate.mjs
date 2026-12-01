@@ -116,8 +116,8 @@ export function validateCertificate(doc, opts = {}) {
       if (r[field] === undefined || String(r[field]).trim() === '') errors.push(`${label}: {{${field}}} has no value.`);
     }
     if (typeof doc.issuer === 'string' && typeof doc.event === 'string' && typeof doc.date === 'string') {
-      const id = checkId(doc, r.name);
-      if (seen.has(id)) warnings.push(`${label} has the same check ID as recipient ${seen.get(id)}. Same name twice? Add a middle initial to tell them apart.`);
+      const id = checkId(doc, r);
+      if (seen.has(id)) warnings.push(`${label} matches recipient ${seen.get(id)} in every field, so both get the same check ID. If they are two people, add a column that tells them apart (for example email) or a middle initial.`);
       else seen.set(id, i + 1);
     }
   });

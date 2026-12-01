@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a theme, a field, a command or another change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The certificates you are making, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work. For a theme, a sketch or a photo of a real certificate helps.
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: What you tried instead
+      description: Other tools or workarounds you used, if any.

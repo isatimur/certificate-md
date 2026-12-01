@@ -14,7 +14,7 @@ import { renderVerifyPage } from '../skills/certificate-md/scripts/lib/verify.mj
 import { esc, fillHtml, textDir, safeUrl, fitPt } from '../skills/certificate-md/scripts/lib/text.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cli = path.join(root, 'bin', 'certificate-md.mjs');
+const cli = path.join(root, 'cli', 'certificate-md.mjs');
 const examples = fs.readdirSync(path.join(root, 'examples')).filter((f) => f.endsWith('.json'));
 const loadExample = (f) => ({
   doc: JSON.parse(fs.readFileSync(path.join(root, 'examples', f), 'utf8')),
@@ -135,7 +135,7 @@ test('check IDs differ by name, event, issuer and date', () => {
 test('check IDs are distinct across every example', () => {
   for (const f of examples) {
     const { doc, recipients } = loadExample(f);
-    const ids = recipients.map((r) => checkId(doc, r.name));
+    const ids = recipients.map((r) => checkId(doc, r));
     assert.equal(new Set(ids).size, ids.length, f);
   }
 });
@@ -292,7 +292,7 @@ test('validation catches missing fields, typos and bad values', () => {
 test('verify page lists every ID and escapes names, with no emails', () => {
   const { doc, recipients } = loadExample('saltmarsh-sql.json');
   const html = renderVerifyPage(doc, recipients);
-  for (const r of recipients) assert.ok(html.includes(checkId(doc, r.name)));
+  for (const r of recipients) assert.ok(html.includes(checkId(doc, r)));
   assert.ok(!html.includes('@example.org'), 'emails stay private');
   const evil = renderVerifyPage(base(), [{ name: '<script>x</script>' }]);
   assert.ok(evil.includes('&lt;script&gt;x&lt;/script&gt;'));
@@ -332,5 +332,5 @@ test('CLI: invalid input exits 1 with a clear message', () => {
 test('package.json declares zero runtime dependencies', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.equal(Object.keys(pkg.dependencies || {}).length, 0);
-  assert.equal(pkg.bin['certificate-md'], 'bin/certificate-md.mjs');
+  assert.equal(pkg.bin['certificate-md'], 'cli/certificate-md.mjs');
 });
