@@ -23,6 +23,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -31,3 +33,36 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    name: Smoke test the live site
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch the deployed pages
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          url="${PAGE_URL:-https://isatimur.github.io/certificate-md/}"
+          case "$url" in */) ;; *) url="$url/" ;; esac
+          # GitHub Pages can take a minute to serve the new build.
+          check() {
+            code=$(curl -sS -L -o page.html -w '%{http_code}' "$1" || echo 000)
+            [ "$code" = "200" ] && grep -q "$2" page.html
+          }
+          for path in "" "og.png" "robots.txt" "sitemap.xml"; do
+            want="certificate-md"
+            [ "$path" = "og.png" ] && want="PNG"
+            [ "$path" = "robots.txt" ] && want="Sitemap"
+            [ "$path" = "sitemap.xml" ] && want="<urlset"
+            ok=no
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              if check "$url$path" "$want"; then ok=yes; break; fi
+              echo "try $i: $url$path not ready (HTTP $code)"
+              sleep 15
+            done
+            if [ "$ok" != yes ]; then echo "::error::$url$path did not return HTTP 200 with \"$want\""; exit 1; fi
+            echo "ok: $url$path"
+          done

@@ -68,7 +68,7 @@ export function headerKey(cell) {
  */
 export function csvToRecipients(text) {
   const rows = parseCsv(text);
-  if (rows.length === 0) throw new Error('CSV: the file is empty');
+  if (rows.length === 0) throw new Error('CSV: the file is empty. Add a header row with a "name" column, then one row per person.');
   const header = rows[0].map(headerKey);
   if (!header.includes('name')) {
     throw new Error(`CSV: the header row needs a "name" column (found: ${rows[0].join(', ')})`);

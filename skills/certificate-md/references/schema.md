@@ -55,9 +55,11 @@ Emails are never printed and never go on the verify page. They are there for the
 
 ## Check IDs
 
-Each certificate prints a check ID: the first 10 hex characters (upper case) of SHA-256 over `issuer`, `event`, `name` and `date`, joined by newlines. The name is trimmed and Unicode-normalised (NFC) first. The same inputs always give the same ID, so the user can re-render at any time. Change any of the four and the ID changes.
+Each certificate prints a check ID: the first 10 hex characters (upper case) of SHA-256 over `issuer`, `event`, `name` and `date`, joined by newlines. When the recipient has other non-empty fields (CSV columns such as `email` or `track`), each one is added as a `key=value` line, sorted by key. Every value is trimmed and Unicode-normalised (NFC) first. The same inputs always give the same ID, so the user can re-render at any time.
 
-Two people with the same name in the same event get the same ID. `validate` warns about it; add a middle initial to tell them apart.
+The rule for duplicates: two rows with the same name get distinct IDs when any other field differs, for example the email. They get the same ID only when every field matches. `validate` warns about that case; add a column that tells the two people apart, or a middle initial.
+
+Changing any field of a row changes its ID. Fix typos before you send the certificates.
 
 ## Long names
 

@@ -10,19 +10,41 @@ permissions:
 
 jobs:
   test:
+    name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node: [20, 22]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      # Unit tests, edge cases, manifests, npm package contents, site links,
+      # and the schema copy in the skill folder matching schema/.
       - run: npm test
       - name: Validate and render every example
         run: |
           for f in examples/*.json; do
-            node bin/certificate-md.mjs validate "$f" --csv "${f%.json}.csv"
-            node bin/certificate-md.mjs render "$f" --csv "${f%.json}.csv" --out "/tmp/$(basename "${f%.json}").html"
+            node cli/certificate-md.mjs validate "$f" --csv "${f%.json}.csv"
+            node cli/certificate-md.mjs render "$f" --csv "${f%.json}.csv" --out "/tmp/$(basename "${f%.json}").html"
           done
+
+  manifests:
+    name: Manifests and site links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse every JSON manifest
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json skills.sh.json package.json schema/certificate.schema.json; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" && echo "ok: $f"
+          done
+      - name: Check manifests, package contents and site links
+        run: node --test test/repo.test.mjs
+      - name: Show what npm would publish
+        run: npm pack --dry-run

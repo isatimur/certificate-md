@@ -9,14 +9,14 @@ export function verifyEntries(doc, recipients) {
   const date = formatDate(doc);
   return recipients.map((r) => {
     const name = String(r.name).normalize('NFC').trim();
-    return { id: checkId(doc, name), name, event: fillText(doc.event, { ...r, name }), date };
+    return { id: checkId(doc, r), name, event: fillText(doc.event, { ...r, name }), date };
   });
 }
 
 export function renderVerifyPage(doc, recipients) {
   const entries = verifyEntries(doc, recipients).sort((a, b) => a.id.localeCompare(b.id));
   const rows = entries
-    .map((e) => `<tr id="c-${e.id}" data-id="${e.id}"><td class="id">${e.id}</td><td dir="${dirAttr(e.name)}">${esc(e.name)}</td><td>${esc(e.event)}</td><td>${esc(e.date)}</td></tr>`)
+    .map((e) => `<tr id="c-${e.id}" data-id="${e.id}"><td class="id">${e.id}</td><td dir="${dirAttr(e.name)}">${esc(e.name)}</td><td dir="${dirAttr(e.event)}">${esc(e.event)}</td><td>${esc(e.date)}</td></tr>`)
     .join('\n');
   return `<!doctype html>
 <html lang="en">

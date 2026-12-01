@@ -51,6 +51,14 @@ export function textDir(text) {
   return 'auto';
 }
 
+/**
+ * Letters from scripts that the browser must shape as whole words: Arabic
+ * joins letters, Hebrew and Arabic run right to left, Indic and Thai scripts
+ * build clusters. Splitting such text into letters, or adding space between
+ * letters, breaks it. Latin, Greek, Cyrillic and CJK are safe to split.
+ */
+export const JOINED = /[^\P{L}\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Armenian}\p{Script=Georgian}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Bopomofo}]/u;
+
 /** dir attribute value for a name: explicit rtl, otherwise auto. */
 export function dirAttr(text) {
   return textDir(text) === 'rtl' ? 'rtl' : 'auto';

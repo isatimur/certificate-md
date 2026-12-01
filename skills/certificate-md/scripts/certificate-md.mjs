@@ -83,6 +83,11 @@ function write(out, content) {
 const defaultOut = (file, suffix) => `${path.basename(file).replace(/\.json$/i, '')}${suffix}`;
 
 export async function main(argv = process.argv.slice(2)) {
+  // `certificate-md ids ... | head` closes the pipe early. Exit quietly.
+  process.stdout.on('error', (e) => {
+    if (e.code === 'EPIPE') process.exit(0);
+    throw e;
+  });
   const args = parseArgs(argv);
   const [cmd, file] = args._;
   if (!cmd || args.help || cmd === 'help') {

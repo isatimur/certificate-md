@@ -1,6 +1,6 @@
 // Shared building blocks for themes: page context, name, signatures, seal.
 
-import { esc, fillHtml, fillText, dirAttr, safeUrl, fitPt } from './text.mjs';
+import { esc, fillHtml, fillText, dirAttr, textDir, safeUrl, fitPt, JOINED } from './text.mjs';
 import { checkId } from './ids.mjs';
 
 const STOP = new Set(['of', 'the', 'and', 'for', 'a', 'an', 'de', 'la', '&']);
@@ -30,10 +30,22 @@ export function resolveSeal(doc, { byDefault = false } = {}) {
   };
 }
 
+/**
+ * Fill a template and, when its text starts right to left, wrap it in an RTL
+ * span. The span gives Arabic or Hebrew text its own base direction, so words
+ * and {{field}} values keep their order, while the theme keeps its alignment.
+ */
+function filled(template, fields) {
+  const html = fillHtml(template, fields);
+  const text = fillText(template, fields);
+  if (textDir(text) === 'rtl') return `<span dir="rtl" class="shaped">${html}</span>`;
+  return JOINED.test(text) ? `<span class="shaped">${html}</span>` : html;
+}
+
 /** Everything a theme needs for one page. All string values are safe HTML. */
 export function buildContext(doc, rec, paper) {
   const name = String(rec.name).normalize('NFC').trim();
-  const id = checkId(doc, name);
+  const id = checkId(doc, rec);
   const dateText = formatDate(doc);
   const hours = rec.hours !== undefined && rec.hours !== '' ? Number(rec.hours) : doc.hours;
   const credits = rec.credits !== undefined && rec.credits !== '' ? Number(rec.credits) : doc.credits;
@@ -59,15 +71,16 @@ export function buildContext(doc, rec, paper) {
     name: esc(name),
     nameText: name,
     nameDir: dirAttr(name),
-    title: fillHtml(doc.title, fields),
+    title: filled(doc.title, fields),
     titleText: fillText(doc.title, fields),
+    titleDir: dirAttr(fillText(doc.title, fields)),
     issuer: esc(doc.issuer),
     issuerText: doc.issuer,
     issuerDir: dirAttr(doc.issuer),
-    event: fillHtml(doc.event, fields),
+    event: filled(doc.event, fields),
     eventText: fillText(doc.event, fields),
-    intro: fillHtml(doc.intro ?? 'This certifies that', fields),
-    description: fillHtml(doc.description ?? 'has completed', fields),
+    intro: filled(doc.intro ?? 'This certifies that', fields),
+    description: filled(doc.description ?? 'has completed', fields),
     date: esc(dateText),
     isoDate: esc(doc.date),
     meta: meta.map(esc),

@@ -16,10 +16,10 @@ Turn event details and a list of names into one HTML file. Each person gets one 
 The tool is a zero-dependency Node script in this skill's folder. Run it with Node 20 or newer:
 
 ```bash
-CERT="node <this-skill-folder>/scripts/certificate-md.mjs"
+CERT="<this-skill-folder>/scripts/certificate-md.mjs"
 ```
 
-`<this-skill-folder>` is the folder that holds this SKILL.md. If the repository is cloned, `node bin/certificate-md.mjs` works too.
+`<this-skill-folder>` is the folder that holds this SKILL.md. Run each command as `node "$CERT" <command>`; this form works in bash and zsh. If the repository is cloned, `node cli/certificate-md.mjs` works too.
 
 ## Rules
 
@@ -60,7 +60,7 @@ Choose the three themes that best fit the audience. See [references/themes.md](r
 Write the JSON (step 3), then render the first person in three themes:
 
 ```bash
-$CERT preview cert.json --csv names.csv --themes engraved,minimal,diploma --out previews.html
+node "$CERT" preview cert.json --csv names.csv --themes engraved,minimal,diploma --out previews.html
 ```
 
 Open `previews.html` (`open` on macOS, `xdg-open` on Linux, `start` on Windows). Ask the user to pick one. Skip this when the user already named a theme.
@@ -89,24 +89,24 @@ Names go in a CSV (`--csv names.csv`) or in `"recipients": [{ "name": "..." }]`.
 ### 4. Validate
 
 ```bash
-$CERT validate cert.json --csv names.csv
+node "$CERT" validate cert.json --csv names.csv
 ```
 
-Fix every error and run it again. Common errors: a `{{field}}` with no value for some person, a typo in a field name, a date that does not exist. Read the warnings too: two people with the same name get the same check ID.
+Fix every error and run it again. Common errors: a `{{field}}` with no value for some person, a typo in a field name, a date that does not exist. Read the warnings too: two rows that match in every field get the same check ID. Rows with the same name but a different email or other column get distinct IDs.
 
 ### 5. Render and open
 
 ```bash
-$CERT render cert.json --csv names.csv --theme engraved --paper a4 --out certificates.html
+node "$CERT" render cert.json --csv names.csv --theme engraved --paper a4 --out certificates.html
 ```
 
 Open the file. Tell the user how to print: landscape, margins "None", "Background graphics" on. Each certificate prints as one page.
 
 Optional extras:
 
-- `$CERT pdf certificates.html --out certificates.pdf` writes a PDF when Playwright is installed. If it is not, the command says so; tell the user to print from the browser.
-- `$CERT verify-page cert.json --csv names.csv --out verify.html` writes a page that lists every check ID with name, event and date (no emails). Add `"verify_url"` to the JSON so each certificate prints where to check it.
-- `$CERT ids cert.json --csv names.csv` prints each check ID and name.
+- `node "$CERT" pdf certificates.html --out certificates.pdf` writes a PDF when Playwright is installed. If it is not, the command says so; tell the user to print from the browser.
+- `node "$CERT" verify-page cert.json --csv names.csv --out verify.html` writes a page that lists every check ID with name, event and date (no emails). Add `"verify_url"` to the JSON so each certificate prints where to check it.
+- `node "$CERT" ids cert.json --csv names.csv` prints each check ID and name.
 
 ## Report back
 

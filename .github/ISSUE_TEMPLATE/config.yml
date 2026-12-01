@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/isatimur/certificate-md/security/advisories/new
+    about: Report it privately. Please do not open a public issue.
+  - name: Read the certificate format
+    url: https://github.com/isatimur/certificate-md/blob/main/skills/certificate-md/references/schema.md
+    about: Every field, with limits and examples.

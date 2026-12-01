@@ -2,7 +2,7 @@
 
 import { nameBlock, footerSlots, resolveSeal } from '../parts.mjs';
 import { prng, star, ringText, roundedRect, fmt } from '../ornaments.mjs';
-import { esc } from '../text.mjs';
+import { esc, JOINED } from '../text.mjs';
 
 const INK = '#2b2350';
 const COLORS = ['#ff5b3a', '#ffc22e', '#2c9cf0', '#34b864', '#8b5cf6'];
@@ -108,14 +108,17 @@ export default {
 .k-check{position:absolute;right:24mm;top:23.5mm;font-size:7pt;color:#8a84a3;letter-spacing:.06em}
 `,
   page(c) {
-    const letters = graphemes(c.titleText)
+    // Rainbow letters for Latin, Cyrillic, CJK and similar. Arabic, Hebrew,
+    // Indic and Thai titles get one colour per word, so letters stay joined.
+    const parts = JOINED.test(c.titleText) ? c.titleText.split(/(\s+)/) : graphemes(c.titleText);
+    const letters = parts
       .map((g, i) => (g.trim() ? `<span style="color:${COLORS[i % COLORS.length]}">${esc(g)}</span>` : ' '))
       .join('');
     const sigs = footerSlots(c);
     return `<svg class="orn" viewBox="0 0 ${c.paper.w} ${c.paper.h}" aria-hidden="true"><use href="#kids-frame"/></svg>
 <div class="k">
 <div class="k-issuer">${c.logo ? `<img src="${c.logo}" alt="">` : ''}<span dir="${c.issuerDir}">${c.issuer}</span></div>
-<h1 class="k-title" aria-label="${esc(c.titleText)}">${letters}</h1>
+<h1 class="k-title" dir="${c.titleDir}" aria-label="${esc(c.titleText)}">${letters}</h1>
 <div class="k-mid">
 <div class="k-intro">${c.intro}</div>
 ${nameBlock(c, { widthMm: c.paper.w - 70, basePt: 60, minPt: 16, factor: 1.08, cls: 'k-name' })}
